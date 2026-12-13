@@ -45,7 +45,7 @@ fn setup(app: &mut App) {
 // unknown-packet path.
 #[system]
 fn on_live_packet(packet: Packet, ctx: Option<Res<GameContext>>) -> Verdict {
-    let Some(msg) = protocol::parse(&packet) else { return Verdict::Block };
+    let Some(msg) = protocol::parse(packet.bytes()) else { return Verdict::Block };
     let current_map = ctx.as_ref().map(|c| c.map);
     LIVE.with(|live| handle(&mut live.borrow_mut(), msg, current_map));
     Verdict::Block
